@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#ffffff">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="家の出費">
+<title>家の出費メモ</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="app">
+    <main id="view"></main>
+    <nav id="tabbar">
+      <button data-tab="input"><span class="ti">＋</span>入力</button>
+      <button data-tab="list"><span class="ti">≡</span>記録</button>
+      <button data-tab="summary"><span class="ti">◔</span>まとめ</button>
+      <button data-tab="settings"><span class="ti">⚙</span>設定</button>
+    </nav>
+  </div>
+  <div id="overlay"></div>
+  <div id="toast" role="status"></div>
+  <script src="app.js"></script>
+</body>
+</html>

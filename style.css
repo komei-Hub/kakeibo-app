@@ -1,0 +1,111 @@
+/* プロトタイプ用の最小限の見た目。作り込みはステップ8で行う。 */
+:root {
+  --ink: #1f2328; --sub: #6a7078; --line: #d5d8dc; --soft: #eef0f2; --bg: #fff;
+  --accent: #2f6f5e; --accent-soft: #e3efeb; --danger: #b3261e;
+  --tab-h: 60px; --safe-b: env(safe-area-inset-bottom, 0px);
+}
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+html, body { margin: 0; height: 100%; }
+body { font-family: -apple-system, "Hiragino Sans", "Yu Gothic UI", "Meiryo", sans-serif; color: var(--ink); background: #f3f4f5; line-height: 1.5; }
+button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
+input { font: inherit; color: inherit; }
+
+#app { max-width: 480px; margin: 0 auto; height: 100dvh; background: var(--bg); display: flex; flex-direction: column; position: relative; }
+#view { flex: 1; overflow-y: auto; padding: 12px 16px 16px; display: flex; flex-direction: column; }
+#tabbar { flex: none; height: calc(var(--tab-h) + var(--safe-b)); padding-bottom: var(--safe-b); border-top: 1px solid var(--line); display: grid; grid-template-columns: repeat(4, 1fr); background: var(--bg); }
+#tabbar button { font-size: 11px; color: var(--sub); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; }
+#tabbar .ti { font-size: 20px; line-height: 1; }
+#tabbar button.on { color: var(--accent); font-weight: bold; }
+body.onboarding #tabbar { display: none; }
+
+.muted { color: var(--sub); }
+.small { font-size: 12px; }
+h2.title { font-size: 18px; margin: 4px 0 12px; }
+
+/* 月の切り替え */
+.monthnav { display: flex; justify-content: space-between; align-items: center; padding: 2px 0 10px; }
+.monthnav b { font-size: 16px; }
+.monthnav button { width: 40px; height: 36px; border-radius: 8px; font-size: 16px; }
+.monthnav button:disabled { opacity: .25; }
+
+/* 札（チップ） */
+.chips { display: flex; gap: 6px; overflow-x: auto; padding: 2px 0 6px; scrollbar-width: none; }
+.chips::-webkit-scrollbar { display: none; }
+.chips.wrap { flex-wrap: wrap; overflow: visible; }
+.chip { flex: none; border: 1.5px solid var(--line); border-radius: 999px; padding: 6px 12px; font-size: 14px; white-space: nowrap; background: var(--bg); }
+.chip.on { border-color: var(--accent); background: var(--accent-soft); color: var(--accent); font-weight: bold; }
+.label { font-size: 12px; color: var(--sub); margin: 8px 0 4px; }
+
+/* 入力画面 */
+.month-total { display: flex; justify-content: space-between; align-items: baseline; padding-bottom: 8px; border-bottom: 1px solid var(--soft); }
+.month-total b { font-size: 18px; }
+.amount { text-align: right; font-size: 44px; font-weight: bold; padding: 10px 4px 4px; letter-spacing: .5px; }
+.amount.zero { color: #b9bdc2; }
+.amount small { font-size: 20px; margin-left: 2px; }
+.daterow { display: flex; align-items: center; gap: 8px; margin: 6px 0; font-size: 14px; }
+.daterow input { border: 1.5px solid var(--line); border-radius: 8px; padding: 4px 8px; background: var(--bg); }
+.keypad { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-top: auto; padding-top: 8px; }
+.keypad button { border: 1.5px solid var(--line); border-radius: 12px; padding: 10px 0; font-size: 22px; background: var(--bg); }
+.keypad button:active { background: var(--soft); }
+.btn { display: block; width: 100%; border-radius: 12px; padding: 14px; font-weight: bold; text-align: center; font-size: 16px; border: 1.5px solid var(--accent); color: var(--accent); background: var(--bg); }
+.btn.fill { background: var(--accent); color: #fff; }
+.btn:disabled { opacity: .35; }
+.btn.danger { border-color: var(--danger); color: var(--danger); }
+.btn + .btn { margin-top: 8px; }
+.record { margin-top: 8px; }
+
+/* 一覧 */
+.row { display: flex; align-items: center; gap: 10px; padding: 10px 2px; border-bottom: 1px solid var(--soft); width: 100%; text-align: left; }
+.row .dot { width: 12px; height: 12px; border-radius: 50%; flex: none; }
+.row .grow { flex: 1; min-width: 0; }
+.row .grow .small { display: block; }
+.row b { white-space: nowrap; }
+.tag { font-size: 10px; border: 1px solid var(--sub); color: var(--sub); border-radius: 4px; padding: 0 4px; margin-left: 6px; vertical-align: 2px; font-weight: normal; }
+.empty { text-align: center; color: var(--sub); padding: 40px 0; font-size: 14px; }
+.count { text-align: right; font-size: 12px; color: var(--sub); }
+
+/* まとめ */
+.seg { display: grid; grid-template-columns: repeat(3, 1fr); border: 1.5px solid var(--line); border-radius: 10px; overflow: hidden; margin-bottom: 8px; }
+.seg button { padding: 7px 0; font-size: 14px; }
+.seg button.on { background: var(--accent-soft); color: var(--accent); font-weight: bold; }
+.donut { position: relative; width: 200px; height: 200px; margin: 6px auto 10px; }
+.donut svg { width: 100%; height: 100%; transform: rotate(-90deg); }
+.donut .center { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+.donut .center b { font-size: 22px; }
+.split { display: flex; gap: 8px; margin-bottom: 4px; }
+.split div { flex: 1; border: 1.5px solid var(--line); border-radius: 10px; text-align: center; padding: 6px; }
+
+/* 設定 */
+.menu { border: 1.5px solid var(--line); border-radius: 12px; overflow: hidden; margin-bottom: 14px; }
+.menu > button, .menu > label { display: flex; justify-content: space-between; align-items: center; width: 100%; padding: 14px; border-bottom: 1px solid var(--soft); text-align: left; cursor: pointer; }
+.menu > :last-child { border-bottom: 0; }
+.note { font-size: 12px; color: var(--sub); margin: 4px 2px 14px; }
+.back { color: var(--accent); font-size: 15px; padding: 4px 0 8px; align-self: flex-start; }
+
+/* フォーム */
+.field { margin-bottom: 12px; }
+.field input[type=text], .field input[type=number], .field input[type=month], .field input[type=date] { width: 100%; border: 1.5px solid var(--line); border-radius: 10px; padding: 10px 12px; font-size: 16px; background: var(--bg); }
+
+/* 下から出るシート */
+#overlay { position: fixed; inset: 0; background: rgba(0,0,0,.3); display: none; z-index: 10; }
+#overlay.open { display: flex; align-items: flex-end; justify-content: center; }
+.sheet { width: 100%; max-width: 480px; background: var(--bg); border-radius: 18px 18px 0 0; padding: 14px 16px calc(16px + var(--safe-b)); max-height: 92dvh; overflow-y: auto; }
+.sheet-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
+.sheet-head b { font-size: 16px; }
+
+/* 記録しましたの表示 */
+#toast { position: fixed; left: 50%; top: calc(env(safe-area-inset-top, 0px) + 10px); transform: translateX(-50%) translateY(-20px); background: var(--ink); color: #fff; border-radius: 12px; padding: 10px 14px; font-size: 14px; display: flex; gap: 14px; align-items: center; opacity: 0; pointer-events: none; transition: .2s; z-index: 20; white-space: nowrap; }
+#toast.show { opacity: 1; transform: translateX(-50%); pointer-events: auto; }
+#toast button { color: #9fe0cc; font-weight: bold; }
+
+/* 初回案内 */
+.onb { flex: 1; display: flex; flex-direction: column; align-items: center; text-align: center; padding: 0 8px; }
+.onb .skip { align-self: flex-end; color: var(--sub); font-size: 14px; padding: 4px; }
+.onb .pic { width: 150px; height: 150px; border-radius: 50%; background: var(--accent-soft); color: var(--accent); display: flex; align-items: center; justify-content: center; font-size: 64px; margin: 32px 0 24px; }
+.onb h3 { margin: 0 0 8px; font-size: 20px; }
+.onb p { margin: 0; color: var(--sub); font-size: 15px; }
+.onb .how { text-align: left; background: var(--soft); border-radius: 12px; padding: 10px 14px; margin-top: 14px; font-size: 14px; width: 100%; }
+.onb .dots { display: flex; gap: 8px; margin: 24px 0; }
+.onb .dots span { width: 8px; height: 8px; border-radius: 50%; background: var(--line); }
+.onb .dots span.on { background: var(--accent); }
+.onb .btn { margin-top: auto; }
